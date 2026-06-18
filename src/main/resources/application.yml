@@ -1,0 +1,23 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: relia-ai
+
+  profiles:
+    active: local
+
+  config:
+    import:
+      - classpath:ai/ai-local.yml
+
+mybatis:
+  mapper-locations: classpath*:mapper/**/*.xml
+  type-aliases-package: com.reliabench.entity
+
+logging:
+  level:
+    root: info
+    com.reliabench: debug
+    org.springframework.ai: debug
